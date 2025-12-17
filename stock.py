@@ -18,7 +18,7 @@ def stockprice(stock_codes):
     price = stock_data[0].get('z', '-')
     bid_price = stock_data[0].get('b', '_').split('_')[0]
     yesterday_price = stock_data[0].get('y', '-')
-    source = ""
+    source = "(成交)"
     vol = stock_data[0].get('v', 'N/A')
     # --- 價格取值邏輯 ---
     if price == '-':
@@ -49,9 +49,10 @@ def stockprice(stock_codes):
     quotes = {
         '股票代碼': code,
         '公司簡稱': stock_data[0].get('n', 'N/A'),
-        '成交價': price,
+        '成交價': price_int,
         '來源': source,
-        '成交量': stock_data[0].get('v', 'N/A'),
+	'漲跌':updown,
+        '成交量': vol,
             }
     text = f"{name}\n最新成交價:{price_int}{source}\n{updown}漲跌:{change}＊漲跌幅:{percentage}\n成交量:{vol}"
     return text
